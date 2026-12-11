@@ -11,6 +11,7 @@ The Claude Code plugin of Victor de la Fouchardière: the skills behind how he w
 | `start-issue` | Takes an issue from a fresh base branch to a reviewed working tree, routed to test-driven development, a plain implement loop, or a diagnosis |
 | `file-lead` | Files a find from the tech watch into the GitHub issues of the current repository: a comment on the issue it bears on, or a new issue, with what it is, what it could serve and what it brings |
 | `product-retro` | Looks back on a session or a subject and proposes grounded product changes, amendments to open issues, or challenges to the plan |
+| `css-has-audit` | Audits every page of an app in Chrome for the CSS `:has()` rules that restyle the whole page on each DOM change, rewrites them, and proves the gain on real taps, from a Shopify article it fetches on every run |
 
 Each skill runs as `/<skill>`, or `/viclafouch:<skill>` when another command already holds the short name. `start-issue` and `product-retro` run only when you type them.
 
