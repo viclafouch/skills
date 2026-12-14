@@ -12,8 +12,9 @@ The Claude Code plugin of Victor de la Fouchardière: the skills behind how he w
 | `file-lead` | Files a find from the tech watch into the GitHub issues of the current repository: a comment on the issue it bears on, or a new issue, with what it is, what it could serve and what it brings |
 | `product-retro` | Looks back on a session or a subject and proposes grounded product changes, amendments to open issues, or challenges to the plan |
 | `css-has-audit` | Audits every page of an app in Chrome for the CSS `:has()` rules that restyle the whole page on each DOM change, rewrites them, and proves the gain on real taps, from a Shopify article it fetches on every run |
+| `feynman` | Explains any concept, or reports on any work from an issue to a whole project, in airy plain words that teach the jargon in passing, aimed at the reader's role, so the reader stays in control as PM |
 
-Each skill runs as `/<skill>`, or `/viclafouch:<skill>` when another command already holds the short name. `start-issue` and `product-retro` run only when you type them.
+Each skill runs as `/<skill>`, or `/viclafouch:<skill>` when another command already holds the short name. `start-issue`, `product-retro` and `feynman` run only when you type them.
 
 `create-issue` and `start-issue` call skills of the `mattpocock-skills` plugin, from the official marketplace: install it next to this one.
 
