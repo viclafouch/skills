@@ -1,7 +1,7 @@
 ---
 name: feynman
 description: Explain any subject, tech or everyday life, or report on any work, in airy plain words aimed at the reader, who stays in control. On until "stop feynman".
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # feynman
