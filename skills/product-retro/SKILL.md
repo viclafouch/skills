@@ -65,7 +65,7 @@ Done when each signal is kept as a proposal or dropped.
 
 The whole answer speaks **product**: people, screens, emails, moments and outcomes, in the words of the product docs. The technical how belongs to the session that builds it.
 
-Rank the proposals by impact on the people who use the product. Five at most: past five, split into "now" and "later". Each proposal carries:
+Rank the proposals by impact on the people who use the product. A list too long to weigh at once splits into "now" and "later". Each proposal carries:
 
 - **Target**: product, issue #n, or plan.
 - **Seen**: the signal, with the screen, the email or the moment it comes from.

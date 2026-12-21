@@ -26,6 +26,7 @@ Keep going on your own through every step. Stop only in these cases:
 
 - `gh` is missing from the session, or `gh auth status` fails: tell the user and end the run.
 - Two repositories fit the issue equally.
+- Decisions stay open in step 1: `mattpocock-skills:grilling` asks them, in its own format.
 
 Ask with AskUserQuestion, one question per case, your pick as the first option.
 
@@ -78,7 +79,7 @@ Evergreen means names, never snapshots. Exports, packages and config files appea
 
 The issue says what changes and where it stops, and leaves the how to the session that takes it. Each decision of the conversation the work relies on is written in it. A design choice the issue leaves open is named as "this issue's call".
 
-The issue fits on one screen: most run near 120 words, few past 200. An issue that grows past that holds two issues.
+The issue fits on one screen. An issue that grows past that holds two issues.
 
 The structure, with illustrative content:
 
@@ -98,14 +99,14 @@ Read [llms-full.txt](https://es-toolkit.dev/llms-full.txt) first, then the [`isE
 A backend package that imports `isEmpty` stops the issue: comment here.
 ~~~~
 
-- The opening states the objective in 1 to 3 sentences.
+- The opening states the objective.
 - The sources line comes next, in reading order.
 - **Codemod**, before **Check**, for a change repeated across many files: the script's path, or that writing it comes first.
 - **Check** holds the gotcha a fresh session would miss. Leave it out when there is none.
-- **Done when** is the finish line: 2 to 4 bullets, each one a state the session can check on its branch. The lock is one of them, as `@repo/utils` no longer holding `isEmpty` is above.
+- **Done when** is the finish line: each bullet is a state the session can check on its branch. The lock is one of them, as `@repo/utils` no longer holding `isEmpty` is above.
 - The stop line names the case that ends the issue early, and says to comment on the issue.
 
-The title is an imperative objective of about 6 words, with names in backticks, in the style of the neighbouring issues. With none to follow:
+The title is a short imperative objective, with names in backticks, in the style of the neighbouring issues. With none to follow:
 
 - One package: the package name, then the objective. `hooks: add useMediaQuery`
 - The objective already names the package: no prefix. ``Replace `isEmpty` of `@repo/utils` with es-toolkit``

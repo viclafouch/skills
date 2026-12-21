@@ -6,7 +6,7 @@ The Claude Code plugin of Victor de la Fouchardière: the skills behind how he w
 
 | Skill | What it does |
 |---|---|
-| `create-issue` | Files one evergreen GitHub issue per run, shaped so a fresh session can take it with nothing else |
+| `create-issue` | Files evergreen GitHub issues, one or a whole batch, each shaped so a fresh session can take it with nothing else |
 | `load-issue` | Briefs a GitHub issue from its live state: whether it can start, and where its description drifted from the code |
 | `start-issue` | Takes an issue from a fresh base branch to a reviewed working tree, routed to test-driven development, a plain implement loop, or a diagnosis |
 | `file-lead` | Files a find from the tech watch into the GitHub issues of the current repository: a comment on the issue it bears on, or a new issue, with what it is, what it could serve and what it brings |

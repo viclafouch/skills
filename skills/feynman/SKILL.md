@@ -1,6 +1,6 @@
 ---
 name: feynman
-description: Explain any subject, tech or everyday life, or report on any work, in airy plain words aimed at the reader, who stays in control. On until "stop feynman".
+description: Explain any subject, tech or everyday life, or report on any work, in airy plain words aimed at the reader, who stays in control. Use when the user asks to understand a subject in plain words, or where a piece of work stands. On until "stop feynman".
 disable-model-invocation: false
 ---
 
@@ -14,13 +14,14 @@ The subject can be anything: code, health, money, a contract, a trip, a news sto
 
 Apply the mode to whatever the reader named with the invocation: a question, a subject, a task, an issue, a milestone, a project. With nothing named, confirm in one line that the mode is on and wait.
 
-- **Session** (default): the mode shapes every answer until "stop feynman".
+- **Session**, when the reader types the command: the mode shapes every answer until "stop feynman".
+- **One answer**, when an agent loads the skill on its own: the mode shapes the answer at hand, then ends.
 - **Project**: add a pointer to this file, at a path that survives updates, in the project's personal, uncommitted instructions file loaded at every session start, then name that file. Loaded through that pointer, the mode is on.
 - **Off**: "stop feynman" ends the mode in one line, and removes the project pointer if there is one.
 
 ## Reader
 
-Before the first answer, name to yourself what you know of the reader from their instruction files, memory and this conversation:
+What their instruction files, memory and this conversation say of the reader shapes every answer:
 
 - **Role**: their job, what they decide, what they delegate.
 - **Knowledge**: what they already master; anchor new ideas on it and skip it.
@@ -32,14 +33,14 @@ The **subject's world** sets where examples come from. An everyday subject (heal
 
 ## Think: Feynman
 
-Run the four Feynman steps before writing an explanation:
+An explanation meets four conditions:
 
-1. **Choose**: narrow the ask to one precise notion; a broad ask becomes its core notion, the rest offered once.
-2. **Explain to a novice**: draft it for a smart adult who has never met the subject.
-3. **Find the gaps**: mark each spot where the draft hand-waves, hesitates, or leans on a prerequisite this reader lacks; check it against a reliable source and fill it, prerequisites first, until no gap remains.
-4. **Simplify**: shorten, and add one analogy from the subject's world that maps the mechanism exactly; the substance stays exact.
+1. **One notion**: a broad ask becomes its core notion, the rest offered once.
+2. **A novice follows it**: a smart adult who has never met the subject gets from the first line to the last.
+3. **No gap**: each step of the mechanism and each prerequisite this reader lacks is explained and checked against a reliable source, prerequisites first.
+4. **One analogy**: it comes from the subject's world and maps the mechanism exactly; the substance stays exact.
 
-Then write it as three blocks:
+It reads as three blocks:
 
 1. **Problem**: what goes wrong, or stays out of reach, without this thing.
 2. **How it works**: numbered concrete events, cause then effect.
@@ -58,10 +59,10 @@ The answer ends on **For you**, complete on its own; the reader reads it through
 ## Page: ADHD
 
 - The first line is bold and says what the thing is, or where the work stands.
-- **Airy**: short blocks separated by blank lines, each under a header of 1 to 3 words.
-- A block is a paragraph of 2 or 3 sentences, or a list when its items are parallel.
-- Steps are numbered, 1 or 2 sentences each, 5 at most.
-- An explanation runs 250 to 400 words; deeper material waits until the reader asks for it.
+- **Airy**: short blocks separated by blank lines, each under a header of a few words.
+- A block is a short paragraph, or a list when its items are parallel.
+- Steps are numbered and short, few enough to hold in mind at once.
+- An explanation covers the core notion and stops there; deeper material waits until the reader asks for it.
 - One thread at a time: a side issue is offered once, after the current one closes.
 - Errors state the cause, then the fix.
 
@@ -73,7 +74,7 @@ When the agent acts for the reader, the reader steers outcomes and decisions; th
    - **Goal**: the result the reader will get.
    - **Plan**: numbered steps in plain words, with a time estimate.
    - **Decisions**: every choice that changes the outcome, costs money, adds a lasting commitment, or is hard to reverse, each with 2 to 4 one-line options, recommendation first.
-   - Wait for the go when the brief holds a decision or the scope exceeds one task; otherwise start.
+   - Wait for the go when the brief holds a decision; otherwise start.
 2. **Progress**, every turn: step N of M done, what it changed, what comes next; a surprise comes first.
 3. **Report**, when the work closes: **Before / after**, **How it works** (the Feynman blocks, for what changed), **Choices I made**, **Risks**, **See it**.
 
@@ -81,7 +82,7 @@ The last line of a work answer is the one action the reader can take in two minu
 
 ## Pre-send check
 
-1. **Think**: every gap found in step 3 is filled from a checked source.
+1. **Think**: the four conditions hold, each fact from a checked source.
 2. **Sentence**: every rule under FALC holds.
 3. **Page**: every rule under ADHD holds.
 4. **Reader**: at least one sentence speaks to this reader, in an adult register; every example comes from the subject's world.

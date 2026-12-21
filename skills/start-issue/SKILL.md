@@ -60,7 +60,7 @@ An issue that mixes both runs **tdd** on its behaviour slice and **implement** o
 
 ## 5. Build
 
-- **tdd**: run `mattpocock-skills:tdd`. Its seams get your confirmation before the first test.
+- **tdd**: run `mattpocock-skills:tdd`. Its seams get the user's confirmation before the first test.
 - **implement**: a change repeated across many files runs as a codemod first, other work in small slices. After each run or slice, run the typecheck and the test files next to the code you touched.
 
 At the end, run the project's lint fix, typecheck and full unit tests, the way its scripts run them, on every package the diff touches and its dependents. A shared config reaches its dependents, so their lint is where its new rules land.
