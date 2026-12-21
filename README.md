@@ -14,7 +14,7 @@ The Claude Code plugin of Victor de la Fouchardière: the skills behind how he w
 | `css-has-audit` | Audits every page of an app in Chrome for the CSS `:has()` rules that restyle the whole page on each DOM change, rewrites them, and proves the gain on real taps, from a Shopify article it fetches on every run |
 | `feynman` | Explains any subject, tech or everyday life, or reports on any work, merging Feynman for the thinking, FALC for each sentence and ADHD for the page, aimed at the reader, who stays in control |
 
-Each skill runs as `/<skill>`, or `/viclafouch:<skill>` when another command already holds the short name. `start-issue`, `product-retro` and `feynman` run only when you type them.
+Each skill runs as `/<skill>`, or `/viclafouch:<skill>` when another command already holds the short name. `start-issue` and `product-retro` run only when you type them.
 
 `create-issue` and `start-issue` call skills of the `mattpocock-skills` plugin, from the official marketplace: install it next to this one.
 

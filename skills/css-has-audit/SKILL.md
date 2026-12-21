@@ -6,14 +6,6 @@ argument-hint: "[app | <route> | <component> | audit only | fix all | fix 1, 3]"
 
 # CSS `:has()` audit
 
-## Initial Response
-
-When this skill is first invoked without a specific question, respond only with:
-
-> I'm ready to load every page of your app in Chrome at phone width with the CPU slowed, measure what each CSS `:has()` rule costs on every DOM change, and rewrite the ones that restyle the whole page.
-
-Do not provide any other information until the user asks a question.
-
 A hunting skill. It does ONE thing: find the **restyle storms** (one small DOM change, and Chromium recomputes the style of most of the page), trace each one to the `:has()` rules behind it, rewrite those rules, and prove the gain. It does not tune JavaScript, layout or paint.
 
 Source: <https://performance.shopify.com/blogs/blog/how-swapping-a-css-selector-for-an-attribute-improved-mobile-inp-by-20>
