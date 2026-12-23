@@ -1,6 +1,6 @@
 ---
 name: modernize
-description: Bring code to the way the maintainers of its tools would write it today, from the changelogs and the official docs rather than from memory. An upgrade counts once the code benefits from it, with less code, stricter checks and no outdated workaround. Use when the user wants to upgrade a tool, a dependency or a browser floor, to benefit from a release, or to bring a finished feature or older code up to date.
+description: Bring code to the way the maintainers of its tools would write it today, from research in the changelogs, the docs and the blogs rather than from memory. An upgrade counts once the code benefits from it, with less code, stricter checks and no outdated workaround. Use when the user wants to upgrade a tool, a dependency or a browser floor, to benefit from a release, or to bring a finished feature or older code up to date.
 argument-hint: "[a tool, a family, majors, the diff, everything]"
 ---
 
@@ -8,7 +8,7 @@ The version bump is the small half of the work. The other half is what the relea
 
 Work as a **maintainer** of each tool in scope, and aim for the project its maintainers would write today, from scratch, on the latest release. An earlier choice holds no seniority: it stands when today's docs still recommend it. A written rule of the project or of the user outranks the docs; when the two disagree, it is an **ask** (step 3). A large diff is welcome.
 
-- The **window** of an item runs from the version in use to its latest stable release. For a floor, such as a browser list, an engine range or a language target, it runs from the old floor to the new one. When the versions stay put, it runs from the previous major to the version installed.
+- The **window** of an item holds every release from the version in use to the latest stable one, the rest of the old major's line included. For a floor, such as a browser list, an engine range or a language target, it runs from the old floor to the new one. When the versions stay put, it runs from the previous major to the version installed.
 - A **candidate** is a place in the project that the window, or today's docs, can improve.
 - The **ledger** is the run's memory: one file, at a path Git ignores, that holds the windows, the baseline, the digest, and each candidate with its verdict, the user's answer and whether it has landed. Write to it as you go, and reopen it after a compaction.
 
@@ -22,17 +22,29 @@ List every item in scope that carries a version or a floor. Dependencies are the
 
 Before your first edit, run the project's own checks, and note each result and each warning. Where no check covers what the scope will change, add the smallest one that would before the rework. Measure what the scope can move, such as install, build and test time, or bundle size.
 
-Done when each item has its window, each loan has the bug it waits on, and the baseline is in the ledger.
+Done when each item has its window, each loan has the bug it waits on, and the ledger holds the baseline of every project in scope.
 
 ## 2. Read the window
 
-Read the live sources: they beat your memory, which ends before the latest releases. For each item:
+This step is **research**, and most of the value of the run comes from it. The live web beats your memory, which ends before the latest releases. For each item, start with the official sources:
 
 - the changelog of every release in the window, with the pull request behind an entry when the entry alone does not say how to use it
-- the migration guide of each major
+- the migration guide of each major, the official codemods and the list of deprecations
 - the docs of the version you target, for each part the project uses, best practices included, in their markdown variant, through `llms.txt` or a docs MCP when one exists
 - the agent skills the package ships
 - the diff of its public types, when the changelog is thin
+
+Then search the web for what people made of the release:
+
+- the posts and talks of the maintainers, which give the why and the intended use
+- the engineering blogs and "what's new" articles, which show the features at work
+- the write-ups of teams that already moved, and the open issues, which tell what breaks and what it gains
+
+Follow the links that these pages give, and search again with the names you learn on the way. An article gives the lead, the docs of your version confirm it.
+
+Read each source to its last line. An extract from a search or a cut output shows only what you already knew to look for, and the entries worth having are the others.
+
+A page that is missing or moved starts a search, on the official site, in the repository and on the web. Official migration guides often come out months after the release: until then, the articles, the codemods and the deprecations carry the same knowledge.
 
 An item already on its latest release still gets its docs read: a feature the project never took counts as much as a new one.
 
@@ -40,7 +52,7 @@ Write the **digest**: one line per entry that can touch the project, with what i
 
 When the reading splits into sizeable independent families, give each one to a subagent, with its windows, how each project uses the tools, and the source list above. It returns every release it read with its link, and its digest lines. A tool shared by several projects is read once, over the widest window.
 
-Done when every release of every window is in the ledger with its link, and every entry that can touch the project has its digest line.
+Done when the ledger lists every release of every window with its link, read to the end, each major has its guide or the articles that stand in for it, the web searches have stopped bringing new entries, and every entry that can touch the project has its digest line.
 
 ## 3. Find the candidates
 
@@ -61,12 +73,12 @@ Walk everything the scope covers, in the code, the config, the scripts, the CI a
 Each candidate gets a verdict:
 
 - **take**, the default.
-- **ask**, when it changes a look or a flow people know, drops people served today, breaks the public API of a published package, loosens a guardrail, or cannot be undone.
+- **ask**, when it changes a look or a flow people know, drops people served today, breaks the public API of a published package or raises what it requires, loosens a guardrail, or cannot be undone.
 - **keep**, with the reason read in the docs or the source, and the event that would reopen it.
 
-Put every **ask** to the user in one round, your pick first, with what it brings and what it costs.
+Done when every digest line has become a candidate or says why it brings nothing here, every lens names for each project its candidates or the search that found none, and every candidate has its verdict and its link. A project already on the latest release goes through the lenses like the others.
 
-Done when every digest line has become a candidate or says why it brings nothing here, and every candidate has its verdict and its link.
+**The checkpoint.** The first edit comes after it. Show the user what you read for each item, releases and articles with their links, the candidates with their verdicts, the lenses that found nothing, and every **ask** in one round, your pick first, with what it brings and what it costs. Then wait for the go. A run on the diff with no **ask** carries on by itself.
 
 ## 4. Rework
 
@@ -90,7 +102,7 @@ Report briefly, in this order:
 1. what the project gained: code deleted, checks added, and each measure before and after
 2. the versions that moved, each with what the project took from it
 3. each **keep** and each blocked release, with what would reopen it
-4. what is still weak, what you could not check, and what you noticed outside the scope and left alone
+4. each **Done when** above that is not met, what is still weak, what you could not check, and what you noticed outside the scope and left alone
 5. each setting that lives outside the repository, such as the runtime version or the install command of the host, with the value it needs
 
 The commit, the push and every change to an outside setting follow the project's rules, or wait for the user's go. A host reads its settings at the next deployment, so change them before the push that needs them, then follow that deployment to its end.
