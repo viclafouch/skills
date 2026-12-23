@@ -1,6 +1,6 @@
 ---
 name: modernize
-description: Bring code to the way the maintainers of its tools would write it today, from research in the changelogs, the docs and the blogs rather than from memory. An upgrade counts once the code benefits from it, with less code, stricter checks and no outdated workaround. Use when the user wants to upgrade a tool, a dependency or a browser floor, to benefit from a release, or to bring a finished feature or older code up to date.
+description: Bring code to the way the maintainers of its tools would write it today, from research in primary sources rather than from memory. An upgrade counts once the code benefits from it, with less code, stricter checks and no outdated workaround. Use when the user wants to upgrade a tool, a dependency or a browser floor, to benefit from a release, or to bring a finished feature or older code up to date.
 argument-hint: "[a tool, a family, majors, the diff, everything]"
 ---
 
@@ -26,33 +26,33 @@ Done when each item has its window, each loan has the bug it waits on, and the l
 
 ## 2. Read the window
 
-This step is **research**, and most of the value of the run comes from it. The live web beats your memory, which ends before the latest releases. For each item, start with the official sources:
+This step is **research**, and most of the value of the run comes from it. The live web beats your memory, which ends before the latest releases. For each item, read the **primary sources**, the ones that own the facts:
 
 - the changelog of every release in the window, with the pull request behind an entry when the entry alone does not say how to use it
 - the migration guide of each major, the official codemods and the list of deprecations
 - the docs of the version you target, for each part the project uses, best practices included, in their markdown variant, through `llms.txt` or a docs MCP when one exists
 - the agent skills the package ships
-- the diff of its public types, when the changelog is thin
+- its source code and the diff of its public types, when the docs or the changelog stay silent
 
-Then search the web for what people made of the release:
+Then search the web for **leads**, what people made of the release:
 
 - the posts and talks of the maintainers, which give the why and the intended use
 - the engineering blogs and "what's new" articles, which show the features at work
 - the write-ups of teams that already moved, and the open issues, which tell what breaks and what it gains
 
-Follow the links that these pages give, and search again with the names you learn on the way. An article gives the lead, the docs of your version confirm it.
+Follow the links that these pages give, and search again with the names you learn on the way. A lead counts once you have followed it back to the primary source that owns the fact, for the version you target: an article can be wrong, out of date, or repeat another one.
 
 Read each source to its last line. An extract from a search or a cut output shows only what you already knew to look for, and the entries worth having are the others.
 
-A page that is missing or moved starts a search, on the official site, in the repository and on the web. Official migration guides often come out months after the release: until then, the articles, the codemods and the deprecations carry the same knowledge.
+A page that is missing or moved starts a search, on the official site, in the repository and on the web. Official migration guides often come out months after the release: until then, the leads, the codemods and the deprecations carry the same knowledge.
 
 An item already on its latest release still gets its docs read: a feature the project never took counts as much as a new one.
 
-Write the **digest**: one line per entry that can touch the project, with what it brings, where it lands, and its link.
+Write the **digest**: one line per entry that can touch the project, with what it brings, where it lands, and the link to its primary source.
 
-When the reading splits into sizeable independent families, give each one to a subagent, with its windows, how each project uses the tools, and the source list above. It returns every release it read with its link, and its digest lines. A tool shared by several projects is read once, over the widest window.
+When the reading splits into sizeable independent families, give each one to a subagent, with its windows, how each project uses the tools, and the source list above. Hand it narrow questions, such as what in this window replaces a given helper of the project: a broad topic comes back with the details missing. It does the reading itself, with no subagent of its own, and returns every release it read with its link, and its digest lines. A tool shared by several projects is read once, over the widest window.
 
-Done when the ledger lists every release of every window with its link, read to the end, each major has its guide or the articles that stand in for it, the web searches have stopped bringing new entries, and every entry that can touch the project has its digest line.
+Done when the ledger lists every release of every window with its link, read to the end, each major has its guide or the leads that stand in for it, the web searches have stopped bringing new entries, any link of the digest opens on a primary source, and every entry that can touch the project has its digest line.
 
 ## 3. Find the candidates
 
@@ -78,7 +78,7 @@ Each candidate gets a verdict:
 
 Done when every digest line has become a candidate or says why it brings nothing here, every lens names for each project its candidates or the search that found none, and every candidate has its verdict and its link. A project already on the latest release goes through the lenses like the others.
 
-**The checkpoint.** The first edit comes after it. Show the user what you read for each item, releases and articles with their links, the candidates with their verdicts, the lenses that found nothing, and every **ask** in one round, your pick first, with what it brings and what it costs. Then wait for the go. A run on the diff with no **ask** carries on by itself.
+**The checkpoint.** The first edit comes after it. Show the user what you read for each item, releases and leads with their links, the candidates with their verdicts, the lenses that found nothing, and every **ask** in one round, your pick first, with what it brings and what it costs. Then wait for the go. A run on the diff with no **ask** carries on by itself.
 
 ## 4. Rework
 
