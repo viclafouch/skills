@@ -11,6 +11,7 @@ The Claude Code plugin of Victor de la Fouchardière: the skills behind how he w
 | `start-issue` | Takes an issue from a fresh base branch to a reviewed working tree, routed to test-driven development, a plain implement loop, or a diagnosis |
 | `file-lead` | Files a find from the tech watch into the GitHub issues of the current repository: a comment on the issue it bears on, or a new issue, with what it is, what it could serve and what it brings |
 | `product-retro` | Looks back on a session or a subject and proposes grounded product changes, amendments to open issues, or challenges to the plan |
+| `modernize` | Brings code to the way the maintainers of its tools would write it today: upgrades a tool or everything, or takes the diff of a feature, then deletes, replaces and tightens what the releases allow |
 | `css-has-audit` | Audits every page of an app in Chrome for the CSS `:has()` rules that restyle the whole page on each DOM change, rewrites them, and proves the gain on real taps, from a Shopify article it fetches on every run |
 | `feynman` | Explains any subject, tech or everyday life, or reports on any work, merging Feynman for the thinking, FALC for each sentence and ADHD for the page, aimed at the reader, who stays in control |
 
