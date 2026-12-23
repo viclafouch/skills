@@ -1,6 +1,6 @@
 ---
 name: modernize
-description: Bring code to the way the maintainers of its tools would write it today, from the changelogs and the official docs rather than from memory. An upgrade counts once the code benefits from it, with less code, stricter checks and no outdated workaround. Use when a version or a browser floor moves, when a release brings something new, or when a finished feature or older code has to catch up.
+description: Bring code to the way the maintainers of its tools would write it today, from the changelogs and the official docs rather than from memory. An upgrade counts once the code benefits from it, with less code, stricter checks and no outdated workaround. Use when the user wants to upgrade a tool, a dependency or a browser floor, to benefit from a release, or to bring a finished feature or older code up to date.
 argument-hint: "[a tool, a family, majors, the diff, everything]"
 ---
 
