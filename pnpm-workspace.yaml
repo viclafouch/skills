@@ -1,8 +1,10 @@
-allowBuilds:
-  lefthook: true
+strictPeerDependencies: true
 
 trustPolicy: no-downgrade
 trustPolicyExcludePrune: true
+
 minimumReleaseAgeStrict: true
 minimumReleaseAgeExcludePrune: true
-strictPeerDependencies: true
+
+allowBuilds:
+  lefthook: true
