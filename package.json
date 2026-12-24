@@ -1,7 +1,13 @@
 {
   "name": "viclafouch-skills",
   "private": true,
-  "packageManager": "pnpm@12.18.0",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.30.1",
+      "onFail": "download"
+    }
+  },
   "scripts": {
     "validate": "claude plugin validate ."
   },
