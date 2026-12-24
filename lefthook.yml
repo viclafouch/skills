@@ -1,4 +1,17 @@
-pre-push:
+output:
+  - failure
+
+glob_matcher: doublestar
+
+pre-commit:
+  parallel: true
   jobs:
     - name: plugin validation
       run: pnpm run validate
+
+    - name: lockfile matches the manifests
+      glob:
+        - '**/package.json'
+        - pnpm-workspace.yaml
+        - pnpm-lock.yaml
+      run: pnpm install --frozen-lockfile --lockfile-only
