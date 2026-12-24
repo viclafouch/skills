@@ -5,7 +5,7 @@ argument-hint: "<GitHub issue number, e.g. 42>"
 disable-model-invocation: true
 ---
 
-Take an issue from GitHub to a reviewed working tree, ready to commit. The run stops at the first red gate and names its cause.
+Take an issue from GitHub to a reviewed change, shipped the way the project and the user ship. The run stops at the first red gate and names its cause.
 
 **The base** is the repo's default branch: `git symbolic-ref --short refs/remotes/origin/HEAD`, minus its `origin/` prefix.
 
@@ -75,4 +75,4 @@ Run `mattpocock-skills:code-review` since `<base>`, with the issue and its compa
 
 ## 7. Hand-off
 
-Show the changed files and one line per **Done when**, the companions' included, with the code that meets it. Say the files are ready to read in the editor, and wait for the green light. Then commit, and offer to open the PR carrying a `Closes #<number>` line for the issue and for each companion: through the repo's own pull-request skill when it has one, else `gh pr create` with its body written by `mattpocock-skills:pr`.
+Show the changed files and one line per **Done when**, the companions' included, with the code that meets it. The Git rules of the project and of the user say when to commit, push and open the PR. With no such rule, say the files are ready to read in the editor, and wait for the green light. The PR carries a `Closes #<number>` line for the issue and for each companion, and opens through the repo's own pull-request skill when it has one, else `gh pr create` with its body written by `mattpocock-skills:pr`.

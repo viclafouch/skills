@@ -8,7 +8,7 @@ The Claude Code plugin of Victor de la Fouchardière: the skills behind how he w
 |---|---|
 | `create-issue` | Files evergreen GitHub issues, one or a whole batch, each shaped so a fresh session can take it with nothing else |
 | `load-issue` | Briefs a GitHub issue from its live state: whether it can start, and where its description drifted from the code |
-| `start-issue` | Takes an issue from a fresh base branch to a reviewed working tree, routed to test-driven development, a plain implement loop, or a diagnosis |
+| `start-issue` | Takes an issue from a fresh base branch to a reviewed change, routed to test-driven development, a plain implement loop, or a diagnosis |
 | `file-lead` | Files a find from the tech watch into the GitHub issues of the current repository: a comment on the issue it bears on, or a new issue, with what it is, what it could serve and what it brings |
 | `product-retro` | Looks back on a session or a subject and proposes grounded product changes, amendments to open issues, or challenges to the plan |
 | `modernize` | Brings code to the way the maintainers of its tools would write it today: upgrades a tool or everything, or takes the diff of a feature, then deletes, replaces and tightens what the releases allow |
@@ -30,7 +30,7 @@ Then turn on auto-update for the `viclafouch` marketplace, under **Marketplaces*
 
 ## Change a skill
 
-Edit the skill in a clone of this repository, then push to `main`. The plugin has no `version`, so every commit is a new release.
+Edit the skill in a clone of this repository, then open a pull request. The plugin has no `version`, so every merge to `main` is a new release.
 
 Run `pnpm install` once in the clone: it installs a pre-push hook that runs `claude plugin validate .` and stops a push that fails it.
 
