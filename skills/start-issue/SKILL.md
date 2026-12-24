@@ -5,7 +5,7 @@ argument-hint: "<GitHub issue number, e.g. 42>"
 disable-model-invocation: true
 ---
 
-Take an issue from GitHub to a reviewed change, shipped the way the project and the user ship. The run stops at the first red gate and names its cause.
+Take an issue from GitHub to a tested change, shipped the way the project and the user ship. The run stops at the first red gate and names its cause.
 
 **The base** is the repo's default branch: `git symbolic-ref --short refs/remotes/origin/HEAD`, minus its `origin/` prefix.
 
@@ -67,12 +67,6 @@ At the end, run the project's lint fix, typecheck and full unit tests, the way i
 
 **Done when** every **Done when** line of the issue and of its companions is met by the diff, and lint, typecheck and tests are green.
 
-## 6. Review
-
-Run `mattpocock-skills:code-review` since `<base>`, with the issue and its companions as the spec. Fix the findings that are real, and check them again with the step 5 commands.
-
-**Done when** the review shows no open finding, or each one left has its reason.
-
-## 7. Hand-off
+## 6. Hand-off
 
 Show the changed files and one line per **Done when**, the companions' included, with the code that meets it. The Git rules of the project and of the user say when to commit, push and open the PR. With no such rule, say the files are ready to read in the editor, and wait for the green light. The PR carries a `Closes #<number>` line for the issue and for each companion, and opens through the repo's own pull-request skill when it has one, else `gh pr create` with its body written by `mattpocock-skills:pr`.
