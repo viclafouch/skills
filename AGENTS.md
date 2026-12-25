@@ -15,4 +15,4 @@ Before a change lands, run it in your head on other projects: a repository with 
 
 ## Writing a skill
 
-Short and plain: what to do, in order, and when each step is done. Run `mattpocock-skills:writing-for-agents` before you create or edit one.
+Short and plain: what to do, in order, and when each step is done. Run `mattpocock-skills:writing-for-agents` before you create or edit one. Once it is written, review it with `claude-api prompt-audit` on its folder, and fix the high and medium findings before you push.

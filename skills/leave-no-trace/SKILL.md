@@ -75,7 +75,7 @@ Go in this order, since each step frees the next:
 1. Stop what runs, children included, the normal way first.
 2. Close the tabs and the browsers.
 3. Take the leftover code out of the work. When that changes the diff, run the project's checks again, and ship the change by the Git rules of the project and the user.
-4. Remove the files, then the worktrees, the stashes and the merged branches, through Git.
+4. Remove the files, then the worktrees, the stashes and the branches that are merged or were dropped, through Git.
 5. Uninstall with the tool that installed.
 6. Put back each setting, service and branch the session changed, at the value the record shows.
 
