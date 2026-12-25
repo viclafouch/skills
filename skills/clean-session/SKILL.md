@@ -1,5 +1,5 @@
 ---
-name: leave-no-trace
+name: clean-session
 description: End a session with the computer as it was before, plus the work that was asked for. Finds and removes every trace the session left, such as prototypes, scratch files, dev servers, browsers, worktrees and installed tools. Use when the user wants to close, wrap up or clean up a session. Offer it in one line when the requested work is delivered and the session leaves traces behind.
 ---
 
