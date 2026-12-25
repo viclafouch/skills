@@ -15,4 +15,8 @@ Before a change lands, run it in your head on other projects: a repository with 
 
 ## Writing a skill
 
-Short and plain: what to do, in order, and when each step is done. Run `mattpocock-skills:writing-for-agents` before you create or edit one.
+Short and plain: what to do, in order, and when each step is done. Each time you create or edit one:
+
+1. Run `mattpocock-skills:writing-for-agents` before you write.
+2. Check the result against [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6.md), read live.
+3. Review its folder with `claude-api prompt-audit`, and fix the high and medium findings before you push.
