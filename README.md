@@ -33,7 +33,7 @@ Then turn on auto-update for the `viclafouch` marketplace, under **Marketplaces*
 
 Edit the skill in a clone of this repository, then open a pull request. The plugin has no `version`, so every merge to `main` is a new release.
 
-Run `pnpm install` once in the clone: it installs a pre-push hook that runs `claude plugin validate .` and stops a push that fails it.
+Run `pnpm install` once in the clone: it installs a pre-commit hook that runs `claude plugin validate .` and stops a commit that fails it.
 
 To try a change before you push, start a session with `claude --plugin-dir .` from the clone.
 
