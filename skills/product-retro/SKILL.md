@@ -1,6 +1,6 @@
 ---
 name: product-retro
-description: Product retrospective on a session or a subject: grounded UX and product proposals, amendments to open issues, challenges to the plan, or a plain "nothing to add".
+description: 'Product retrospective on a session or a subject: grounded UX and product proposals, amendments to open issues, challenges to the plan, or a plain "nothing to add".'
 disable-model-invocation: true
 ---
 

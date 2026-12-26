@@ -1,7 +1,7 @@
 ---
 name: load-issue
-description: GitHub issue brief from its live state: a startable verdict, its companions, its tensions, and the drift between its description and the code. Use when an issue number comes up to work on, or to check whether it can start.
-argument-hint: required GitHub issue (e.g., 42, #42, owner/repo#42 or URL)
+description: "GitHub issue brief from its live state: a startable verdict, its companions, its tensions, and the drift between its description and the code. Use when an issue number comes up to work on, or to check whether it can start."
+argument-hint: "required GitHub issue (e.g., 42, #42, owner/repo#42 or URL)"
 ---
 
 Load a GitHub issue so the session starts knowing what is true today.
