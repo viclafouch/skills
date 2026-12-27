@@ -1,0 +1,9 @@
+{
+  "name": "shop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/lint.mjs && node --test",
+    "help:build": "node scripts/build-help.mjs"
+  }
+}

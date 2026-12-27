@@ -21,12 +21,13 @@ The argument sets the scope. For a mistake, the claim is the rule it broke: look
 Check each claim against the code, then give it a verdict:
 
 - **Shown**: the code, the config or the file next door already shows it, or a check already enforces it.
-- **False**: the code says otherwise. When the claim is an intent that the code breaks, the user picks which one is right.
-- **Movable**: a rung above prose can hold it.
+- **False**: it describes the code, and the code says otherwise.
+- **Contested**: it states an intent, and the code made the opposite choice on purpose, as a test or a named constant shows. The user picks which one is right.
+- **Movable**: a rung above prose can hold it. The places where the code slips from it are what step 2 fixes.
 - **Prose**: it survives a rewrite of the code, and an agent that read the neighbouring files would still get it wrong.
 - **Work**: a plan or an open task. It belongs to the tracker of the project.
 
-Done when every claim has its verdict and what backs it: the file and line for **shown** and **false**, the rung for **movable**, the reason no rung holds it for **prose**.
+Done when every claim has its verdict and what backs it: the file and line for **shown**, **false** and **contested**, the rung for **movable**, the reason no rung holds it for **prose**.
 
 ## 2. Move
 
@@ -41,11 +42,11 @@ Done when the checks of the project are green and each moved claim has been seen
 
 ## 3. Prune
 
-Delete the lines that are shown, false or moved. A false line is deleted rather than updated: it was describing the code. An intent that the code breaks stays until the user has picked.
+Delete the lines that are shown, false or moved. A false line is deleted rather than updated: it was describing the code. A contested line stays, and so does the code, until the user has picked.
 
 - Before a file goes, search the code, the scripts, the CI, the skills and the open issues for whoever reads it.
-- A glossary, a setup file that a tool reads, and a block that a tool writes stay.
-- A rule about security, money, data or an approval stays until the check that replaces it has been seen red.
+- Text written for people, such as a README, published docs or a changelog, stays. So do a glossary, a setup file that a tool reads, and a block that a tool writes.
+- A rule about security, money, data or an approval stays until you have seen its check fail on a planted mistake, even a check that was already there. One that moved into the code stays until no way is left to write the mistake.
 - Open work goes to the tracker the way the project files it, or into the report.
 
 What remains takes the fewest words, in one place, with a link from anywhere else. A file with nothing left is deleted.
