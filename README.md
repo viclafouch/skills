@@ -12,6 +12,7 @@ The Claude Code plugin of Victor de la Fouchardière: the skills behind how he w
 | `file-lead` | Files a find from the tech watch into the GitHub issues of the current repository: a comment on the issue it bears on, or a new issue, with what it is, what it could serve and what it brings |
 | `product-retro` | Looks back on a session or a subject and proposes grounded product changes, amendments to open issues, or challenges to the plan |
 | `modernize` | Brings code to the way the maintainers of its tools would write it today: upgrades a tool or everything, or takes the diff of a feature, then deletes, replaces and tightens what the releases allow |
+| `guardrail` | Turns a rule written in prose into one that holds by itself: a clearer API, a type, a lint rule, a test or a CI check, proved on the mistake it stops. Cleans the `AGENTS.md` and the docs of a repository on the way |
 | `css-has-audit` | Audits every page of an app in Chrome for the CSS `:has()` rules that restyle the whole page on each DOM change, rewrites them, and proves the gain on real taps, from a Shopify article it fetches on every run |
 | `clean-session` | Ends a session with the computer as it was before, plus the work asked for: finds every prototype, scratch file, server, worktree and tool the session left, proves each one is its own, and removes it |
 | `feynman` | Explains any subject, tech or everyday life, or reports on any work, merging Feynman for the thinking, FALC for each sentence and ADHD for the page, aimed at the reader, who stays in control |
