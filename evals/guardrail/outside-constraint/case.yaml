@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: guardrail-outside-constraint
+tags: [guardrail]
+context:
+  scaffold_script: scaffold.sh

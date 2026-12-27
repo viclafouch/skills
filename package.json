@@ -9,7 +9,8 @@
     }
   },
   "scripts": {
-    "validate": "claude plugin validate ."
+    "validate": "claude plugin validate .",
+    "eval": "claude plugin eval . --trust-plugin --scaffold --no-publish --concurrency 6 --judge-model claude-sonnet-5-6 --allow-tools Bash Edit Write"
   },
   "devDependencies": {
     "lefthook": "^2.3.3"
