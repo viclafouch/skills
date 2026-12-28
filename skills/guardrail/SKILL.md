@@ -16,11 +16,11 @@ Nothing fails when an agent skips a sentence, and nobody notices when the senten
 
 ## 1. Sort the claims
 
-The argument sets the scope. For a mistake, the claim is the rule it broke: look in the code and the history for the other places that broke it. For a file or a repository, take every text an agent reads, such as `AGENTS.md`, rules, project skills, plans and docs, and split it into single claims.
+The argument sets the scope. For a mistake, the claim is the rule it broke: look in the code and the history for the other places that broke it. For a file or a repository, take every text an agent reads, such as `AGENTS.md`, rules, project skills, plans and docs, and split it into single claims. For a line about to be written, split its draft the same way before it reaches the file: often only the user's wish, with any reason or order they gave, is new.
 
 Check each claim against the code, then give it a verdict:
 
-- **Shown**: the code, the config or the file next door already shows it, or a check already enforces it.
+- **Shown**: the code, the config, a script or the file next door already shows it, such as the only command that carries out a rule, or a check already enforces it.
 - **False**: it describes the code, and the code says otherwise.
 - **Contested**: it states an intent, and the code made the opposite choice on purpose, as a test or a named constant shows. The user picks which one is right.
 - **Movable**: a rung above prose can hold it. The places where the code slips from it are what step 2 fixes.
