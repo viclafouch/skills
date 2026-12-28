@@ -16,11 +16,11 @@ Nothing fails when an agent skips a sentence, and nobody notices when the senten
 
 ## 1. Sort the claims
 
-The argument sets the scope. For a mistake, the claim is the rule it broke: look in the code and the history for the other places that broke it. For a file or a repository, take every text an agent reads, such as `AGENTS.md`, rules, project skills, plans and docs, and split it into single claims.
+The argument sets the scope. For a mistake, the claim is the rule it broke: look in the code and the history for the other places that broke it. For a file or a repository, take every text an agent reads, such as `AGENTS.md`, rules, project skills, plans and docs, and split it into single claims. For a line about to be written, split its draft the same way before it reaches the file: often the user's wish is the only new claim in it.
 
 Check each claim against the code, then give it a verdict:
 
-- **Shown**: the code, the config or the file next door already shows it, or a check already enforces it.
+- **Shown**: the code, the config, a script or the file next door already shows it, such as the command that carries out a rule, or a check already enforces it.
 - **False**: it describes the code, and the code says otherwise.
 - **Contested**: it states an intent, and the code made the opposite choice on purpose, as a test or a named constant shows. The user picks which one is right.
 - **Movable**: a rung above prose can hold it. The places where the code slips from it are what step 2 fixes.
@@ -49,7 +49,7 @@ Delete the lines that are shown, false or moved. A false line is deleted rather 
 - A rule about security, money, data or an approval stays until you have seen its check fail on a planted mistake, even a check that was already there. One that moved into the code stays until no way is left to write the mistake.
 - Open work goes to the tracker the way the project files it, or into the report.
 
-What remains takes the fewest words, in one place, with a link from anywhere else. A file with nothing left is deleted.
+What remains says only what the reader could not find in the project, in the fewest words, in one place, with a link from anywhere else. A file with nothing left is deleted.
 
 When a line divides you, try it: give one small real task to two fresh agents, each in its own copy of the project, one with the line and one without. The line goes when both get it right.
 
