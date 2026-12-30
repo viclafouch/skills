@@ -25,17 +25,22 @@ Then **install**: the project's own install and code generation, the way its scr
 
 ## 2. Load
 
-Run `load-issue` on the argument.
+Read the issue as it stands on GitHub now, its comments included, with `gh issue view <number> --json number,title,body,state,labels,assignees,comments,closedByPullRequestsReferences`, then the state of each pull request that would close it. Read too:
 
-A startable verdict of no stops the run, with its cause.
+- each issue and PR that mentions it, at the part that names it: the `cross-referenced` events of `gh api repos/{owner}/{repo}/issues/<number>/timeline --paginate`
+- its dependencies: `gh api repos/{owner}/{repo}/issues/<number>/dependencies/blocked_by`, and `.../blocking`
+- each link a comment shares, for what changed since the comment
 
-The run takes every companion of the brief on its own initiative, and names them in one line: they share the branch, the build and the PR, and their tensions join the issue's.
+Then rule on four things:
 
-Each tension of the brief goes to the user, one AskUserQuestion per tension. Write each call into the description of the issue it belongs to, with `gh issue edit <number> --body-file -`: the issue changes first, the code follows.
+- **Companions.** An open issue tied to this one, through a mention, a dependency or the same code, is a **companion** when one PR can carry both and stay one coherent change to review. An open blocker is a companion first. The run takes every companion on its own initiative, and names them in one line: they share the branch, the build and the PR, and their tensions join the issue's.
+- **Can it start?** Yes when the issue is open, no open PR would close it, and every open blocker rides as a companion. A no stops the run, with its cause.
+- **Drift.** The paths and symbols a description quotes rot. Check each one against the base: the description gives the intent, and the code says what is true.
+- **Tensions.** A **tension** is a comment, a shared link or another issue that goes against what the description decides. Each one goes to the user, one AskUserQuestion per tension. Write each call into the description of the issue it belongs to, with `gh issue edit <number> --body-file -`: the issue changes first, the code follows.
 
 Then read in full the product docs the project keeps, such as a vision or a glossary, when it has some. They carry the product's vision and words, and the build serves them.
 
-**Done when** the brief is shown, every tension is settled in the description, every product doc is read, and the issue can start.
+**Done when** the user has a short brief of the issue, its companions and its drift, every tension is settled in the description, every product doc is read, and the issue can start.
 
 ## 3. Branch
 
